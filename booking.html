@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Table - FoodieSafari</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- BOOKING FORM -->
+<section class="booking-hero">
+
+    <form class="login-form" id="bookingForm">
+
+        <h2>Reserve Your Table</h2>
+
+        <input type="text" id="firstName" placeholder="First Name" required>
+
+        <input type="text" id="secondName" placeholder="Second Name" required>
+
+        <input type="number" id="Number" placeholder="Price" required>
+
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <input type="date" id="date" required>
+
+        <textarea id="request" placeholder="Special Request"></textarea>
+
+        <button type="submit">Book Now</button>
+
+        <p id="message"></p>
+
+    </form>
+
+</section>
+
+<script>
+
+    // SELECT FORM
+    const bookingForm = document.getElementById("bookingForm");
+
+    // MESSAGE AREA
+    const message = document.getElementById("message");
+
+    // FORM SUBMIT
+    bookingForm.addEventListener("submit", function(event){
+
+        // STOP PAGE REFRESH
+        event.preventDefault();
+
+        // GET VALUES
+        let firstName = document.getElementById("firstName").value;
+        let secondName = document.getElementById("secondName").value;
+        let email = document.getElementById("email").value;
+        let date = document.getElementById("date").value;
+
+        // SHOW MESSAGE
+        message.innerHTML =
+        "Thank you " + firstName + " " + secondName +
+        "! Your table has been booked for " + date;
+
+        // STYLE MESSAGE
+        message.style.color = "#c7a86b";
+        message.style.marginTop = "15px";
+        message.style.textAlign = "center";
+
+        // CLEAR FORM
+        bookingForm.reset();
+
+    });
+
+</script>
+
+</body>
+</html>

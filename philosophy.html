@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ivory Fork | Philosophy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="ivory-body">
+
+  <!-- HERO -->
+  <section class="ivory-hero">
+    <div class="ivory-overlay"></div>
+
+    <div class="ivory-content">
+      <h1>The Ivory Fork</h1>
+      <p class="ivory-tagline">Where philosophy meets flavor</p>
+
+      <p class="ivory-hero-quote">
+        “We do not simply serve food — we serve thought, memory, and experience.”
+      </p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="ivory-intro">
+    <h2>Our Philosophy</h2>
+    <p>
+      At The Ivory Fork, dining is reflection. Every dish is designed to awaken emotion, curiosity, and memory.
+      We believe food should speak before it is tasted.
+    </p>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="ivory-principles">
+
+    <div class="ivory-card">
+      <h3>Minimalism</h3>
+      <p>Simplicity reveals elegance in both taste and design.</p>
+    </div>
+
+    <div class="ivory-card">
+      <h3>Experience</h3>
+      <p>Every meal is a journey, not just a moment.</p>
+    </div>
+
+    <div class="ivory-card">
+      <h3>Craft</h3>
+      <p>Precision and respect define our kitchen philosophy.</p>
+    </div>
+
+    <div class="ivory-card">
+      <h3>Emotion</h3>
+      <p>Food should move both body and soul.</p>
+    </div>
+
+  </section>
+
+  <!-- QUOTES -->
+  <section class="ivory-quotes">
+    <h2>Reflections</h2>
+
+    <div class="ivory-quote-box ivory-fade">
+      “A restaurant is where time slows down.”
+    </div>
+
+    <div class="ivory-quote-box ivory-fade">
+      “Taste is memory turned into experience.”
+    </div>
+
+    <div class="ivory-quote-box ivory-fade">
+      “We eat to understand life, not just to survive it.”
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ivory-footer">
+    THE IVORY FORK • THINK. TASTE. EXPERIENCE.
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const ivoryItems = document.querySelectorAll(".ivory-fade");
+
+    window.addEventListener("scroll", () => {
+      ivoryItems.forEach(item => {
+        const position = item.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if(position < screenHeight - 100){
+          item.style.opacity = "1";
+          item.style.transform = "translateY(0)";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

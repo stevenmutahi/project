@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu</title>
+     <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="menu-header">
+
+    <p class="small-text">RESERVATION</p>
+    <h1 class="main-title">Reserve</h1>
+
+  </section>
+  <section>
+  <div class="booking-ui">
+
+    <div class="booking-ui-wrapper">
+
+      <!-- LEFT SIDE -->
+      <div class="booking-ui-calendar-section">
+
+        <h4>Date</h4>
+
+        <div class="booking-ui-calendar-box">
+
+          <div class="booking-ui-calendar-header">
+
+            <button id="booking-ui-prev">
+              &#8249;
+            </button>
+
+            <div 
+              class="booking-ui-month-year" 
+              id="booking-ui-monthYear"
+            >
+            </div>
+
+            <button id="booking-ui-next">
+              &#8250;
+            </button>
+
+          </div>
+
+          <!-- WEEK DAYS -->
+          <div class="booking-ui-weekdays">
+            <div>Su</div>
+            <div>Mo</div>
+            <div>Tu</div>
+            <div>We</div>
+            <div>Th</div>
+            <div>Fr</div>
+            <div>Sa</div>
+          </div>
+
+          <!-- DAYS -->
+          <div 
+            class="booking-ui-days" 
+            id="booking-ui-days"
+          >
+          </div>
+
+        </div>
+
+        <div class="booking-ui-closed-note">
+          Closed Mondays
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="booking-ui-right-panel">
+
+        <!-- TIME -->
+        <div class="booking-ui-time-section">
+
+          <h4>Time</h4>
+
+          <div class="booking-ui-time-slider-box">
+
+            <div 
+              class="booking-ui-time-display" 
+              id="booking-ui-timeDisplay"
+            >
+              19:00
+            </div>
+
+            <input
+              type="range"
+              min="12"
+              max="24"
+              value="19"
+              class="booking-ui-slider"
+              id="booking-ui-timeSlider"
+            >
+
+            <div class="booking-ui-time-labels">
+              <span>AFTERNOON</span>
+              <span>MIDNIGHT</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PARTY SIZE -->
+        <div class="booking-ui-party-section">
+
+          <h4>Party Size</h4>
+
+          <div class="booking-ui-party-controls">
+
+            <button
+              class="booking-ui-party-btn"
+              id="booking-ui-minusBtn"
+            >
+              −
+            </button>
+
+            <div
+              class="booking-ui-party-number"
+              id="booking-ui-partyNumber"
+            >
+              2
+            </div>
+
+            <button
+              class="booking-ui-party-btn"
+              id="booking-ui-plusBtn"
+            >
+              +
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <button
+  class="booking-ui-continue-btn"
+  id="booking-ui-continueBtn"
+>
+  CONTINUE
+</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // =========================
+    // CALENDAR
+    // =========================
+
+    const bookingUiMonthYear =
+      document.getElementById("booking-ui-monthYear");
+
+    const bookingUiDaysContainer =
+      document.getElementById("booking-ui-days");
+
+    const bookingUiPrevBtn =
+      document.getElementById("booking-ui-prev");
+
+    const bookingUiNextBtn =
+      document.getElementById("booking-ui-next");
+
+    let bookingUiCurrentDate = new Date();
+
+    function bookingUiRenderCalendar() {
+
+      const year =
+        bookingUiCurrentDate.getFullYear();
+
+      const month =
+        bookingUiCurrentDate.getMonth();
+
+      const firstDay =
+        new Date(year, month, 1).getDay();
+
+      const lastDate =
+        new Date(year, month + 1, 0).getDate();
+
+      const monthNames = [
+        "January","February","March","April",
+        "May","June","July","August",
+        "September","October","November","December"
+      ];
+
+      bookingUiMonthYear.innerText =
+        `${monthNames[month]} ${year}`;
+
+      bookingUiDaysContainer.innerHTML = "";
+
+      // Empty spaces
+      for(let i = 0; i < firstDay; i++) {
+
+        const emptyDiv =
+          document.createElement("div");
+
+        emptyDiv.classList.add("booking-ui-inactive");
+
+        bookingUiDaysContainer.appendChild(emptyDiv);
+      }
+
+      // Days
+      for(let day = 1; day <= lastDate; day++) {
+
+        const dayBox =
+          document.createElement("div");
+
+        dayBox.innerText = day;
+
+        const checkDate =
+          new Date(year, month, day);
+
+        // Disable Mondays
+        if(checkDate.getDay() === 1){
+
+          dayBox.classList.add("booking-ui-inactive");
+
+          dayBox.style.pointerEvents = "none";
+        }
+
+        // Select Date
+        dayBox.addEventListener("click", () => {
+
+          document
+            .querySelectorAll(".booking-ui-days div")
+            .forEach(dayItem => {
+              dayItem.classList.remove("booking-ui-selected");
+            });
+
+          dayBox.classList.add("booking-ui-selected");
+        });
+
+        bookingUiDaysContainer.appendChild(dayBox);
+      }
+    }
+
+    bookingUiPrevBtn.addEventListener("click", () => {
+
+      bookingUiCurrentDate.setMonth(
+        bookingUiCurrentDate.getMonth() - 1
+      );
+
+      bookingUiRenderCalendar();
+    });
+
+    bookingUiNextBtn.addEventListener("click", () => {
+
+      bookingUiCurrentDate.setMonth(
+        bookingUiCurrentDate.getMonth() + 1
+      );
+
+      bookingUiRenderCalendar();
+    });
+
+    bookingUiRenderCalendar();
+
+    // =========================
+    // TIME SLIDER
+    // =========================
+
+    const bookingUiTimeSlider =
+      document.getElementById("booking-ui-timeSlider");
+
+    const bookingUiTimeDisplay =
+      document.getElementById("booking-ui-timeDisplay");
+
+    bookingUiTimeSlider.addEventListener("input", () => {
+
+      let hour =
+        parseInt(bookingUiTimeSlider.value);
+
+      if(hour < 10){
+        hour = "0" + hour;
+      }
+
+      bookingUiTimeDisplay.innerText =
+        `${hour}:00`;
+    });
+
+    // =========================
+    // PARTY SIZE
+    // =========================
+
+    const bookingUiMinusBtn =
+      document.getElementById("booking-ui-minusBtn");
+
+    const bookingUiPlusBtn =
+      document.getElementById("booking-ui-plusBtn");
+
+    const bookingUiPartyNumber =
+      document.getElementById("booking-ui-partyNumber");
+
+    let bookingUiCount = 2;
+
+    bookingUiPlusBtn.addEventListener("click", () => {
+
+      bookingUiCount++;
+
+      bookingUiPartyNumber.innerText =
+        bookingUiCount;
+    });
+
+    bookingUiMinusBtn.addEventListener("click", () => {
+
+      if(bookingUiCount > 1){
+
+        bookingUiCount--;
+
+        bookingUiPartyNumber.innerText =
+          bookingUiCount;
+      }
+
+    });
+// =========================
+// VALIDATE BEFORE CONTINUE
+// =========================
+
+const bookingUiContinueBtn =
+  document.getElementById("booking-ui-continueBtn");
+
+bookingUiContinueBtn.addEventListener("click", () => {
+
+  // Check selected date
+  const selectedDate =
+    document.querySelector(".booking-ui-selected");
+
+  // If no date selected
+  if(!selectedDate){
+
+    alert("Please select a date before continuing.");
+
+    return;
+  }
+
+  // If date selected -> continue
+  window.location.href = "booking.html";
+
+});
+  </script>
+  </section>
+</body>
+</html>
+
